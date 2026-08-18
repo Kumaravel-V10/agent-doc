@@ -13,8 +13,7 @@ build/
 
 qdrant_store/
 
-# Uploads
-docs/
+# Uploads 
 
 # Node
 node_modules/
