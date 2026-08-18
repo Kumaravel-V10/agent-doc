@@ -10,7 +10,7 @@ dist/
 build/
 
 # Data / vector store
-data/
+
 qdrant_store/
 
 # Uploads
