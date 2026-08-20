@@ -1,0 +1,363 @@
+{
+  "run_id": "8b3cba6a-a8ed-4489-83ca-7bdb2e85da88",
+  "app_url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "persona": "Service Desk Agent",
+  "test_data": {
+    "origin": "HEL",
+    "destination": "LHR",
+    "depart_day": "19",
+    "depart_month": "SEP",
+    "depart_year": "2026",
+    "return_day": "26",
+    "return_month": "SEP",
+    "return_year": "2026",
+    "passengers": "1",
+    "trip_type": "Round Trip"
+  },
+  "planned_steps": [
+    "Front Matter",
+    "Introduction",
+    "Scope of Nevio Service Center UI",
+    "User Roles and Access Rights",
+    "Getting Started",
+    "How to navigate to Service Center UI",
+    "Create Order",
+    "Steps to create order",
+    "Locate \u201cCreate Order\u201d",
+    "Search Panel",
+    "Review Offers",
+    "Select Offer",
+    "Passenger Details",
+    "Services Selection (Optional)",
+    "Order Confirmation",
+    "Payment",
+    "Order servicing",
+    "Important Notes",
+    "End-to-End Booking Flow (Visual Diagram)",
+    "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 Use Case 1: Family Booking (Adult + Child + Infant)",
+    "Appendix A",
+    "System Guidelines and Additional Notes",
+    "Common Validation Rules and System Messages",
+    "Passenger and Booking Rules",
+    "Service and Seat Selection Rules"
+  ],
+  "started_at": "2026-08-20T06:24:48.062503",
+  "status": "completed",
+  "error": "",
+  "finished_at": "2026-08-20T06:32:38.637639",
+  "reached_count": 1,
+  "total_steps": 10,
+  "steps": [
+    {
+      "index": 5,
+      "title": "How to navigate to Service Center UI",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_005_How_to_navigate_to_Service_Center_UI.png",
+      "actions": []
+    },
+    {
+      "index": 8,
+      "title": "Locate \u201cCreate Order\u201d",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "max_actions_exhausted",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_008_Locate_Create_Order.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_12",
+          "value": "",
+          "reasoning": "Open or activate the Create Order booking form so the airport fields become editable.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_22",
+          "value": "HEL",
+          "reasoning": "Enter the required origin (HEL) to begin completing the booking form so Search can be enabled.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_23",
+          "value": "LHR",
+          "reasoning": "Enter the required destination to proceed with completing the booking form.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_25",
+          "value": "19",
+          "reasoning": "Enter the depart date first by filling the DD field with 19 to start completing the required dates.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_26",
+          "value": "SEP",
+          "reasoning": "Enter the depart month SEP to complete the 19 SEP 2026 departure date.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_28",
+          "value": "26",
+          "reasoning": "Enter the return day (26) to complete the round-trip dates.",
+          "ok": false,
+          "error": "fill on ref_28 failed: Locator.fill: Timeout 5000ms exceeded."
+        },
+        {
+          "action": "click",
+          "ref": "ref_0",
+          "value": "",
+          "reasoning": "Return to the homepage so the left vertical menu shows the enabled Create Order option to locate it.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_22",
+          "value": "HEL",
+          "reasoning": "Start completing the booking form by entering the origin HEL in the Departure field.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Search Panel",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "max_actions_exhausted",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_009_Search_Panel.png",
+      "actions": [
+        {
+          "action": "fill",
+          "ref": "ref_22",
+          "value": "HEL",
+          "reasoning": "Enter the required departure airport (origin HEL) to begin completing the search form.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_23",
+          "value": "LHR",
+          "reasoning": "Enter the destination code as required for the search (LHR).",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_25",
+          "value": "19",
+          "reasoning": "Enter the departure day to start filling the required date fields for the Round Trip.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_83",
+          "value": "",
+          "reasoning": "Select the departure date Sep 19, 2026 from the calendar to populate the date fields.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_90",
+          "value": "",
+          "reasoning": "Select the return date 26 Sep 2026 to complete the required Round Trip dates.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_41",
+          "value": "",
+          "reasoning": "Submit the filled search form to retrieve available flight offers for the specified round trip.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_40",
+          "value": "",
+          "reasoning": "Trigger the search so results (Flights/Review Offers) can become available.",
+          "ok": false,
+          "error": "ref_40 no longer exists on the page (it may have re-rendered)"
+        },
+        {
+          "action": "click",
+          "ref": "ref_19",
+          "value": "",
+          "reasoning": "Open the Search Panel via Modify to view and confirm the pre-filled Round Trip search criteria.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Review Offers",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "done",
+      "reached": true,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_010_Review_Offers.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_41",
+          "value": "",
+          "reasoning": "Submit the filled round trip search to retrieve flight offers for review.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_40",
+          "value": "",
+          "reasoning": "Trigger the search so that flight offers load and the Flights panel becomes available for review.",
+          "ok": false,
+          "error": "ref_40 no longer exists on the page (it may have re-rendered)"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Select Offer",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "stuck_repeated_failures",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_011_Select_Offer.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_23",
+          "value": "",
+          "reasoning": "Open the price tab to display fare card details for selecting an offer.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_29",
+          "value": "",
+          "reasoning": "Select the outbound segment to proceed to fare selection for this bound.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_8",
+          "value": "",
+          "reasoning": "Open the Recommendation Panel to display fare card details for selecting an offer.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_36",
+          "value": "",
+          "reasoning": "Click Continue on the selected fare card to select the offer, create the cart, and proceed toward Passenger Details.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_37",
+          "value": "",
+          "reasoning": "Select the Economy Classic fare card via its radio to enable the Continue action and add it to the cart.",
+          "ok": false,
+          "error": "ref_37 no longer exists on the page (it may have re-rendered)"
+        },
+        {
+          "action": "click",
+          "ref": "ref_30",
+          "value": "",
+          "reasoning": "Switch to the return leg (LHR \u2192 HEL) so you can click a fare price to open the fare cards and select the offer.",
+          "ok": false,
+          "error": "click on ref_30 failed: Locator.click: Timeout 5000ms exceeded."
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "title": "Passenger Details",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "stuck_repeated_failures",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_012_Passenger_Details.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_23",
+          "value": "",
+          "reasoning": "Open the Title field\u2019s drop-down to start filling the mandatory passenger details.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "select",
+          "ref": "ref_23",
+          "value": "Mr",
+          "reasoning": "Select the required Title to start filling mandatory passenger details.",
+          "ok": false,
+          "error": "select on ref_23 failed: Locator.select_option: Error: Element is not a <select> element"
+        },
+        {
+          "action": "fill",
+          "ref": "ref_23",
+          "value": "Mr",
+          "reasoning": "Set the mandatory Title field by typing the value since it is a custom textbox, not a native select.",
+          "ok": false,
+          "error": "fill on ref_23 failed: Locator.fill: Timeout 5000ms exceeded."
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "title": "Services Selection (Optional)",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_013_Services_Selection_Optional.png",
+      "actions": []
+    },
+    {
+      "index": 14,
+      "title": "Order Confirmation",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_014_Order_Confirmation.png",
+      "actions": []
+    },
+    {
+      "index": 15,
+      "title": "Payment",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "error: Page.screenshot: Target page, context or browser has been closed",
+      "reached": false,
+      "screenshot_path": null,
+      "actions": []
+    },
+    {
+      "index": 16,
+      "title": "Order servicing",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "error: Page.screenshot: Target page, context or browser has been closed",
+      "reached": false,
+      "screenshot_path": null,
+      "actions": []
+    }
+  ]
+}

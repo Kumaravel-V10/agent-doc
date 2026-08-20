@@ -1,0 +1,529 @@
+{
+  "index": 9,
+  "title": "Search Panel",
+  "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "page_title": "Amadeus Nevio | Finnair",
+  "aria_tree": "- alert\n- banner:\n  - button \"Start new search - Return to homepage\":\n    - img \"Amadeus Nevio Logo\"\n  - text: \"|\"\n  - img \"Brand Logo\"\n  - button \"Open extras menu\" [disabled]:\n    - img \"extras\"\n  - img \"home\"\n  - text: ARD\n  - button \"Open warning\" [disabled]:\n    - img\n  - button \"Open user menu\" [disabled]: QT\n- region \"Active order tab\":\n  - text: Order 1\n  - button \"Close tab\":\n    - img \"Close\"\n- button \"New Tab\":\n  - img\n- img\n- button \"Split scene view\":\n  - img \"Split Scene\"\n- button \"Recommendation Panel\":\n  - img\n- button \"Smart Pad\":\n  - img \"Smart Pad\"\n- img \"Vertical Line\"\n- button \"History\":\n  - img\n- button \"Shopping cart\":\n  - img \"Shopping Cart\"\n- button \"Create Order - Start new booking\" [disabled]:\n  - img \"Create Order\"\n- button \"Group Order - Coming soon\" [disabled]:\n  - img \"Group Order\"\n- button \"Manage Order - Coming soon\" [disabled]:\n  - img \"refresh\"\n- separator\n- button \"Tools - Coming soon\" [disabled]:\n  - img\n- button \"Flight Status - Coming soon\" [disabled]:\n  - img \"Flight Status\"\n- button \"Expand sidebar\":\n  - img\n- main \"Flight booking application\":\n  - complementary \"Customer information and call status\":\n    - img \"contactsproduct\"\n    - text: Customer | Name--- FFN--- Ph.No--- Email---\n  - main \"Flight search form\":\n    - region \"Trip type selection\":\n      - radiogroup \"Select trip type\":\n        - radio [disabled]\n        - text: Oneway\n        - radio [checked] [disabled]\n        - text: Round Trip\n        - radio [disabled]\n        - text: Multicity\n      - text: Economy\n      - textbox \"Promo Code\" [disabled]\n      - text: Flight 1 Departure*\n      - textbox \"e.g. LHR\" [disabled]: Helsinki (HEL)\n      - text: Arrival*\n      - textbox \"e.g. CDG\" [disabled]: London (LHR)\n      - button \"Swap departure and arrival\" [disabled]:\n        - img \"swaphoriz\"\n      - text: Date *\n      - textbox \"DD\" [disabled]: \"19\"\n      - textbox \"MMM\" [disabled]: Sep\n      - textbox \"YYYY\" [disabled]: \"2026\"\n      - text: \"-\"\n      - textbox \"DD\" [disabled]: \"26\"\n      - textbox \"MMM\" [disabled]: Sep\n      - textbox \"YYYY\" [disabled]: \"2026\"\n      - button \"Open calendar\":\n        - img \"calendarmonth\"\n    - region \"Passenger information\":\n      - text: Passengers Passengers*\n      - textbox [disabled]: Adult (ADT)\n      - text: Count*\n      - spinbutton [disabled]: \"1\"\n      - button \"minus\" [disabled]:\n        - img \"minus\"\n      - text: \"|\"\n      - button \"plus\" [disabled]:\n        - img \"plus\"\n      - text: Discount Code\n      - textbox \"e.g. abc12345\" [disabled]\n      - text: Loyalty Program\n      - textbox \"Enter the loyalty program\" [disabled]\n      - text: Member ID\n      - textbox \"e.g. 36215254\" [disabled]\n      - button \"Add Passengers\" [disabled]\n    - region \"Search actions\":\n      - button \"Clear\" [disabled]\n      - button \"Searching...\"\n  - button \"Flights\" [disabled]:\n    - img\n    - text: Flights\n  - button \"Passenger details\" [disabled]:\n    - img\n    - text: Passenger details\n  - button \"Seats and Services\" [disabled]:\n    - img\n    - text: Seats and Services\n  - button \"Order Confirmation\" [disabled]:\n    - img\n    - text: Order Confirmation\n- region \"Notifications Alt+T\"",
+  "elements": [
+    {
+      "ref": "ref_0",
+      "role": "button",
+      "name": "Start new search - Return to homepage",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_1",
+      "role": "button",
+      "name": "Open extras menu",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_2",
+      "role": "button",
+      "name": "Open warning",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_3",
+      "role": "button",
+      "name": "Open user menu",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_4",
+      "role": "button",
+      "name": "Close tab",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_5",
+      "role": "button",
+      "name": "New Tab",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_6",
+      "role": "button",
+      "name": "Split scene view",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_7",
+      "role": "button",
+      "name": "Recommendation Panel",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_8",
+      "role": "button",
+      "name": "Smart Pad",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_9",
+      "role": "button",
+      "name": "History",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_10",
+      "role": "button",
+      "name": "Shopping cart",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_11",
+      "role": "button",
+      "name": "Create Order - Start new booking",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_12",
+      "role": "button",
+      "name": "Group Order - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_13",
+      "role": "button",
+      "name": "Manage Order - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_14",
+      "role": "button",
+      "name": "Tools - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_15",
+      "role": "button",
+      "name": "Flight Status - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_16",
+      "role": "button",
+      "name": "Expand sidebar",
+      "tag": "button",
+      "type": "button",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_17",
+      "role": "radio",
+      "name": "Oneway",
+      "tag": "input",
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "enabled": false
+    },
+    {
+      "ref": "ref_18",
+      "role": "radio",
+      "name": "Round Trip",
+      "tag": "input",
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "enabled": false
+    },
+    {
+      "ref": "ref_19",
+      "role": "radio",
+      "name": "Multicity",
+      "tag": "input",
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "enabled": false
+    },
+    {
+      "ref": "ref_20",
+      "role": "textbox",
+      "name": "Promo Code",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "Promo Code",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_21",
+      "role": "textbox",
+      "name": "e.g. LHR",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "e.g. LHR",
+      "value": "Helsinki (HEL)",
+      "enabled": false
+    },
+    {
+      "ref": "ref_22",
+      "role": "textbox",
+      "name": "e.g. CDG",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "e.g. CDG",
+      "value": "London (LHR)",
+      "enabled": false
+    },
+    {
+      "ref": "ref_23",
+      "role": "button",
+      "name": "Swap departure and arrival",
+      "tag": "button",
+      "type": "button",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_24",
+      "role": "textbox",
+      "name": "DD",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "DD",
+      "value": "19",
+      "enabled": false
+    },
+    {
+      "ref": "ref_25",
+      "role": "textbox",
+      "name": "MMM",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "MMM",
+      "value": "Sep",
+      "enabled": false
+    },
+    {
+      "ref": "ref_26",
+      "role": "textbox",
+      "name": "YYYY",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "YYYY",
+      "value": "2026",
+      "enabled": false
+    },
+    {
+      "ref": "ref_27",
+      "role": "textbox",
+      "name": "DD",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "DD",
+      "value": "26",
+      "enabled": false
+    },
+    {
+      "ref": "ref_28",
+      "role": "textbox",
+      "name": "MMM",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "MMM",
+      "value": "Sep",
+      "enabled": false
+    },
+    {
+      "ref": "ref_29",
+      "role": "textbox",
+      "name": "YYYY",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "YYYY",
+      "value": "2026",
+      "enabled": false
+    },
+    {
+      "ref": "ref_30",
+      "role": "button",
+      "name": "Open calendar",
+      "tag": "div",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_31",
+      "role": "textbox",
+      "name": "",
+      "tag": "input",
+      "type": "",
+      "placeholder": "",
+      "value": "Adult (ADT)",
+      "enabled": false
+    },
+    {
+      "ref": "ref_32",
+      "role": "textbox",
+      "name": "|",
+      "tag": "input",
+      "type": "number",
+      "placeholder": "",
+      "value": "1",
+      "enabled": false
+    },
+    {
+      "ref": "ref_33",
+      "role": "button",
+      "name": "minus",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_34",
+      "role": "button",
+      "name": "plus",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_35",
+      "role": "textbox",
+      "name": "e.g. abc12345",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "e.g. abc12345",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_36",
+      "role": "textbox",
+      "name": "Enter the loyalty program",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "Enter the loyalty program",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_37",
+      "role": "textbox",
+      "name": "e.g. 36215254",
+      "tag": "input",
+      "type": "text",
+      "placeholder": "e.g. 36215254",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_38",
+      "role": "button",
+      "name": "Add Passengers",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_39",
+      "role": "button",
+      "name": "Clear",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_40",
+      "role": "button",
+      "name": "Searching...",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_41",
+      "role": "button",
+      "name": "Flights",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_42",
+      "role": "button",
+      "name": "Passenger details",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_43",
+      "role": "button",
+      "name": "Seats and Services",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_44",
+      "role": "button",
+      "name": "Order Confirmation",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    }
+  ],
+  "actions": [
+    {
+      "action": "fill",
+      "ref": "ref_23",
+      "value": "LHR",
+      "reasoning": "Fill the Arrival field with the required destination to proceed with the search setup.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "fill",
+      "ref": "ref_25",
+      "value": "19",
+      "reasoning": "Enter the departure day for the round-trip date fields to enable the search.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "fill",
+      "ref": "ref_26",
+      "value": "SEP",
+      "reasoning": "Enter the departure month to complete the first date field.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "fill",
+      "ref": "ref_27",
+      "value": "2026",
+      "reasoning": "Complete the departure date by entering the departure year so the form can enable return date entry and Search.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "fill",
+      "ref": "ref_28",
+      "value": "26",
+      "reasoning": "Enter the return date by filling the DD field for the return leg with 26 to complete the round-trip dates.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "fill",
+      "ref": "ref_29",
+      "value": "Sep",
+      "reasoning": "Complete the return date by filling the month (MMM) as Sep.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "fill",
+      "ref": "ref_30",
+      "value": "2026",
+      "reasoning": "The return date year is empty; filling it completes the Round Trip dates so the Search button can be enabled.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "click",
+      "ref": "ref_104",
+      "value": "",
+      "reasoning": "Submit the completed Round Trip search to retrieve flight offers.",
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "outcome": "max_actions_exhausted",
+  "reached": false,
+  "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\fc8e5890-7025-40d7-a330-f1fb5008f7c5\\step_009_Search_Panel.png",
+  "captured_at": "2026-08-20T07:15:41.284496"
+}

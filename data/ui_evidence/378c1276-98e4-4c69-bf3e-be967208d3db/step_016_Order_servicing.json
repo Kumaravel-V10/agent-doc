@@ -1,0 +1,13 @@
+{
+  "index": 16,
+  "title": "Order servicing",
+  "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "page_title": "",
+  "aria_tree": "",
+  "elements": [],
+  "actions": [],
+  "outcome": "error: Page.screenshot: Target page, context or browser has been closed",
+  "reached": false,
+  "screenshot_path": null,
+  "captured_at": "2026-08-20T06:57:46.419461"
+}

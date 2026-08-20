@@ -1,0 +1,13 @@
+{
+  "index": 13,
+  "title": "Services Selection (Optional)",
+  "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "page_title": "Amadeus Nevio | Finnair",
+  "aria_tree": "- alert\n- text: Loading theme...",
+  "elements": [],
+  "actions": [],
+  "outcome": "give_up",
+  "reached": false,
+  "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\8b3cba6a-a8ed-4489-83ca-7bdb2e85da88\\step_013_Services_Selection_Optional.png",
+  "captured_at": "2026-08-20T06:32:23.101832"
+}

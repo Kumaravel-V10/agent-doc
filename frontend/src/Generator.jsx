@@ -263,6 +263,12 @@ export default function Generator() {
       } else if (isLiveCrawlActive) {
         const freshRunId = await startLiveRun();
         res = await fetch(`/api/manual/${freshRunId}/docx`);
+      } else if (report) {
+        res = await fetch('/api/convert/docx', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: report, topic, style })
+        });
       } else {
         res = await fetch('/api/generate/docx', {
           method: 'POST',
@@ -533,7 +539,14 @@ export default function Generator() {
       )}
 
       {!loading && report && (
-        <div className="card glass-panel generated-doc" style={{ padding: '32px' }}>
+        <div className="card glass-panel generated-doc" style={{ padding: '32px', position: 'relative' }}>
+          <button 
+            className="btn btn-secondary" 
+            style={{ position: 'absolute', top: '24px', right: '24px' }}
+            onClick={handleDownloadDocx}
+          >
+            <FileText size={16} style={{ marginRight: '8px' }} /> Download as DOCX
+          </button>
           {/* The docx renderer uses <!-- pagebreak --> as an explicit page-break marker
               (see server/main.py); page breaks are a print/document concept with no
               on-screen equivalent, so strip it before rendering here. */}

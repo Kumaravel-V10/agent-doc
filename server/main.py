@@ -153,6 +153,32 @@ class CrawlConfig(BaseModel):
     test_data: Optional[CrawlTestData] = None
 
 
+class ConvertRequest(BaseModel):
+    content: str
+    topic: str
+    style: str
+
+
+@app.post("/api/convert/docx")
+async def convert_to_docx(req: ConvertRequest):
+    """Convert pre-generated markdown content to a DOCX file."""
+    if not req.topic.strip():
+        raise HTTPException(status_code=400, detail="Topic cannot be empty")
+
+    # The MULTIPASS_STYLES is a set, so check membership
+    label = req.style.title() 
+    if req.style in {"manual", "release_notes"}:
+        label = "Role-based Manual" if req.style == "manual" else "Release Notes"
+        
+    temp_path = _render_markdown_to_docx(req.content, f"{label}: {req.topic}", set())
+    return FileResponse(
+        temp_path,
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        filename=f"Generated_{label.replace(' ', '_')}_{req.topic.replace(' ', '_')[:20]}.docx",
+        background=BackgroundTask(os.remove, temp_path)
+    )
+
+
 class GenerateRequest(BaseModel):
     topic: str
     doc_ids: Optional[List[str]] = None

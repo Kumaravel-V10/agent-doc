@@ -1,0 +1,13 @@
+{
+  "index": 16,
+  "title": "Order servicing",
+  "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "page_title": "Amadeus Nevio | Finnair",
+  "aria_tree": "- alert\n- text: Loading theme...",
+  "elements": [],
+  "actions": [],
+  "outcome": "give_up",
+  "reached": false,
+  "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\fc8e5890-7025-40d7-a330-f1fb5008f7c5\\step_016_Order_servicing.png",
+  "captured_at": "2026-08-20T07:28:41.283707"
+}
