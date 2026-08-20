@@ -74,6 +74,45 @@ class Retriever:
 
         return results[:top_k]
 
+    def retrieve_for_feature(
+        self, feature_id: str, query: str = "", top_k: int = 8
+    ) -> List[Dict[str, Any]]:
+        """Everything the knowledge base holds about one feature id.
+
+        Exact-match first (the backlog rows carry feature_id, so they can be
+        addressed directly), then topped up with a similarity pass when the
+        caller also supplies a query. This is what keeps a generated
+        "Functional description" anchored to the right acceptance criteria
+        instead of to whichever chunk happened to embed nearby.
+        """
+        results: List[Dict[str, Any]] = []
+        seen = set()
+
+        for payload in self.vector_store.scroll_where({"feature_id": feature_id}, limit=top_k * 3):
+            chunk_id = payload.get("chunk_id", "")
+            if chunk_id in seen:
+                continue
+            seen.add(chunk_id)
+            results.append({
+                "chunk": payload,
+                "score": 1.0,
+                "source": "feature_id",
+                "text": payload.get("text", ""),
+                "source_file": payload.get("source_file", "unknown"),
+                "page_num": payload.get("page_num", 1),
+                "chunk_id": chunk_id,
+            })
+
+        if query and len(results) < top_k:
+            for res in self.retrieve(query, top_k, "hybrid"):
+                chunk_id = res.get("chunk_id", "")
+                if chunk_id and chunk_id in seen:
+                    continue
+                seen.add(chunk_id)
+                results.append(res)
+
+        return results[:top_k]
+
     def _reciprocal_rank_fusion(
         self, results: List[Dict[str, Any]], top_k: int, k: int = 60
     ) -> List[Dict[str, Any]]:

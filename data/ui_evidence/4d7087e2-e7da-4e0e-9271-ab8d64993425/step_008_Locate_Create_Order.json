@@ -1,0 +1,13 @@
+{
+  "index": 8,
+  "title": "Locate \u201cCreate Order\u201d",
+  "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "page_title": "Amadeus Nevio | Finnair",
+  "aria_tree": "- alert\n- text: Loading theme...",
+  "elements": [],
+  "actions": [],
+  "outcome": "give_up",
+  "reached": false,
+  "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_008_Locate_Create_Order.png",
+  "captured_at": "2026-08-18T15:10:32.680702"
+}

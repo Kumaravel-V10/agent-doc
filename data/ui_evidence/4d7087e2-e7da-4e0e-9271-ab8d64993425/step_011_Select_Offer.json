@@ -1,0 +1,405 @@
+{
+  "index": 11,
+  "title": "Select Offer",
+  "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "page_title": "Amadeus Nevio | Finnair",
+  "aria_tree": "- alert\n- banner:\n  - button \"Start new search - Return to homepage\":\n    - img \"Amadeus Nevio Logo\"\n  - text: \"|\"\n  - img \"Brand Logo\"\n  - button \"Open extras menu\":\n    - img \"extras\"\n  - link \"Open ARD Web Home in new tab\":\n    - /url: https://uat2.resdesktop.altea.amadeus.com/app_ard/apf/init/login?SITE=AAYBAAYB&LANGUAGE=GB&MARKETS=AY_SCUITEST_SSO&action=clpLogin\n    - img \"home\"\n    - text: ARD\n  - button \"Open warning\":\n    - img\n  - button \"Open user menu\": QT\n- region \"Active order tab\":\n  - text: Order 1\n  - button \"Close tab\":\n    - img \"Close\"\n- button \"New Tab\":\n  - img\n- img\n- button \"Split scene view\":\n  - img \"Split Scene\"\n- button \"Recommendation Panel\":\n  - img\n- button \"Smart Pad\":\n  - img \"Smart Pad\"\n- img \"Vertical Line\"\n- button \"History\":\n  - img\n- button \"Shopping cart\":\n  - img \"Shopping Cart\"\n- button \"Create Order - Start new booking\":\n  - img \"Create Order\"\n- button \"Group Order - Coming soon\" [disabled]:\n  - img \"Group Order\"\n- button \"Manage Order - Coming soon\" [disabled]:\n  - img \"refresh\"\n- separator\n- button \"Tools - Coming soon\" [disabled]:\n  - img\n- button \"Flight Status - Coming soon\" [disabled]:\n  - img \"Flight Status\"\n- button \"Expand sidebar\":\n  - img\n- main \"Flight booking application\":\n  - complementary \"Customer information and call status\":\n    - img \"contactsproduct\"\n    - text: Customer | Name--- FFN--- Ph.No--- Email---\n  - text: HEL\n  - img \"Round trip\"\n  - text: LHR Thursday, 17 September-Thursday, 24 September 1 Adult (ADT)\n  - button \"New Search\"\n  - button \"Modify\"\n  - button \"Flights\":\n    - img\n    - text: Flights\n  - button \"Cabin\"\n  - button \"Stop\"\n  - button \"Price\"\n  - button \"Departure Time\"\n  - button \"Arrival Time\"\n  - button \"Duration\"\n  - button \"Fare Family\"\n  - text: All Fare Economy Superlight Economy Classic Economy Flex\n  - button \"Clear All\"\n  - button \"HEL - LHR\"\n  - img \"arrowforward\"\n  - button \"LHR - HEL\" [disabled]\n  - 'button \"Sort: Best Match\"':\n    - img\n    - text: \"Sort: Best Match\"\n  - table:\n    - rowgroup:\n      - row \"Bound 1 | HEL - LHR | Thursday, 17 Sep Economy\":\n        - columnheader \"Bound 1 | HEL - LHR | Thursday, 17 Sep\"\n        - columnheader \"Economy\"\n    - rowgroup:\n      - row \"14:05|17 Sep HEL 3hr 5m Non-Stop info 15:10| 17 Sep LHR AY1335 From \u20ac 224.48 info \u20ac arrowdown seat 8\":\n        - cell \"14:05|17 Sep HEL 3hr 5m Non-Stop info 15:10| 17 Sep LHR AY1335\":\n          - text: 14:05|17 Sep HEL 3hr 5m Non-Stop\n          - img \"info\"\n          - text: 15:10| 17 Sep LHR AY1335\n        - cell \"From \u20ac 224.48 info \u20ac arrowdown seat 8\":\n          - text: From \u20ac 224.48\n          - img \"info\"\n          - text: \u20ac\n          - img \"arrowdown\"\n          - img \"seat\"\n          - text: \"8\"\n      - row \"16:00|17 Sep HEL 3hr 5m Non-Stop info 17:05| 17 Sep LHR AY1337 From \u20ac 224.48 info \u20ac arrowdown\":\n        - cell \"16:00|17 Sep HEL 3hr 5m Non-Stop info 17:05| 17 Sep LHR AY1337\":\n          - text: 16:00|17 Sep HEL 3hr 5m Non-Stop\n          - img \"info\"\n          - text: 17:05| 17 Sep LHR AY1337\n        - cell \"From \u20ac 224.48 info \u20ac arrowdown\":\n          - text: From \u20ac 224.48\n          - img \"info\"\n          - text: \u20ac\n          - img \"arrowdown\"\n      - row \"08:00|17 Sep HEL 3hr 10m Non-Stop info 09:10| 17 Sep LHR AY1331 From \u20ac 256.48 info seat 2\":\n        - cell \"08:00|17 Sep HEL 3hr 10m Non-Stop info 09:10| 17 Sep LHR AY1331\":\n          - text: 08:00|17 Sep HEL 3hr 10m Non-Stop\n          - img \"info\"\n          - text: 09:10| 17 Sep LHR AY1331\n        - cell \"From \u20ac 256.48 info seat 2\":\n          - text: From \u20ac 256.48\n          - img \"info\"\n          - img \"seat\"\n          - text: \"2\"\n      - row \"19:30|17 Sep HEL 3hr 10m Non-Stop info 20:40| 17 Sep LHR AY1339 From \u20ac 256.48 info\":\n        - cell \"19:30|17 Sep HEL 3hr 10m Non-Stop info 20:40| 17 Sep LHR AY1339\":\n          - text: 19:30|17 Sep HEL 3hr 10m Non-Stop\n          - img \"info\"\n          - text: 20:40| 17 Sep LHR AY1339\n        - cell \"From \u20ac 256.48 info\":\n          - text: From \u20ac 256.48\n          - img \"info\"\n  - button \"Passenger details\" [disabled]:\n    - img\n    - text: Passenger details\n  - button \"Seats and Services\" [disabled]:\n    - img\n    - text: Seats and Services\n  - button \"Order Confirmation\" [disabled]:\n    - img\n    - text: Order Confirmation\n- region \"Notifications Alt+T\"",
+  "elements": [
+    {
+      "ref": "ref_0",
+      "role": "button",
+      "name": "Start new search - Return to homepage",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_1",
+      "role": "button",
+      "name": "Open extras menu",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_2",
+      "role": "link",
+      "name": "Open ARD Web Home in new tab",
+      "tag": "a",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_3",
+      "role": "button",
+      "name": "Open warning",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_4",
+      "role": "button",
+      "name": "Open user menu",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_5",
+      "role": "button",
+      "name": "Close tab",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_6",
+      "role": "button",
+      "name": "New Tab",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_7",
+      "role": "button",
+      "name": "Split scene view",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_8",
+      "role": "button",
+      "name": "Recommendation Panel",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_9",
+      "role": "button",
+      "name": "Smart Pad",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_10",
+      "role": "button",
+      "name": "History",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_11",
+      "role": "button",
+      "name": "Shopping cart",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_12",
+      "role": "button",
+      "name": "Create Order - Start new booking",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_13",
+      "role": "button",
+      "name": "Group Order - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_14",
+      "role": "button",
+      "name": "Manage Order - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_15",
+      "role": "button",
+      "name": "Tools - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_16",
+      "role": "button",
+      "name": "Flight Status - Coming soon",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_17",
+      "role": "button",
+      "name": "Expand sidebar",
+      "tag": "button",
+      "type": "button",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_18",
+      "role": "button",
+      "name": "New Search",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_19",
+      "role": "button",
+      "name": "Modify",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_20",
+      "role": "button",
+      "name": "Flights",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_21",
+      "role": "button",
+      "name": "Cabin",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_22",
+      "role": "button",
+      "name": "Stop",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_23",
+      "role": "button",
+      "name": "Price",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_24",
+      "role": "button",
+      "name": "Departure Time",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_25",
+      "role": "button",
+      "name": "Arrival Time",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_26",
+      "role": "button",
+      "name": "Duration",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_27",
+      "role": "button",
+      "name": "Fare Family",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_28",
+      "role": "button",
+      "name": "Clear All",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_29",
+      "role": "button",
+      "name": "HEL - LHR",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_30",
+      "role": "button",
+      "name": "LHR - HEL",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_31",
+      "role": "button",
+      "name": "Sort: Best Match",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "ref": "ref_32",
+      "role": "button",
+      "name": "Passenger details",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_33",
+      "role": "button",
+      "name": "Seats and Services",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    },
+    {
+      "ref": "ref_34",
+      "role": "button",
+      "name": "Order Confirmation",
+      "tag": "button",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "enabled": false
+    }
+  ],
+  "actions": [
+    {
+      "action": "click",
+      "ref": "ref_23",
+      "value": "",
+      "reasoning": "Click the Price tab to bring up the fare card selection view for the chosen flight.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "click",
+      "ref": "ref_29",
+      "value": "",
+      "reasoning": "Close the Price filter dropdown and focus the outbound bound so we can click a flight\u2019s price to open fare cards.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "click",
+      "ref": "ref_31",
+      "value": "",
+      "reasoning": "Open sort options to refine the list before clicking a specific fare price to display the fare cards for selection.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "click",
+      "ref": "ref_23",
+      "value": "",
+      "reasoning": "Open the fare selection by clicking the Price tab to access fare cards for an offer.",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "action": "click",
+      "ref": "ref_27",
+      "value": "",
+      "reasoning": "Open Fare Family options to bring up fare cards for selecting an offer.",
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "outcome": "give_up",
+  "reached": false,
+  "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_011_Select_Offer.png",
+  "captured_at": "2026-08-18T15:16:57.712247"
+}

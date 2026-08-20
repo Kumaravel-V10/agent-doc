@@ -1,0 +1,490 @@
+{
+  "mode": "scripted",
+  "flow_id": "create_order_round_trip",
+  "flow_name": "Create Order — round trip",
+  "outcome": "partial",
+  "reason": "2 of 14 steps did not reach their screen",
+  "captured": 12,
+  "reached": 12,
+  "step_count": 14,
+  "duration_seconds": 156.7,
+  "started_at": "2026-08-18T16:00:54.002418",
+  "finished_at": "2026-08-18T16:03:30.665301",
+  "milestones": [
+    {
+      "name": "Sign in",
+      "completed": true,
+      "step_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Search flights",
+      "completed": true,
+      "step_range": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Review offers",
+      "completed": true,
+      "step_range": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "Select offer",
+      "completed": true,
+      "step_range": [
+        6,
+        10
+      ]
+    },
+    {
+      "name": "Passenger details",
+      "completed": true,
+      "step_range": [
+        11,
+        11
+      ]
+    },
+    {
+      "name": "Seats and services",
+      "completed": false,
+      "step_range": [
+        12,
+        12
+      ]
+    },
+    {
+      "name": "Order confirmation",
+      "completed": false,
+      "step_range": [
+        13,
+        13
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "id": "sign_in",
+      "screen_label": "Sign in",
+      "milestone": "Sign in",
+      "manual_section": "How to navigate to Service Center UI",
+      "feature_id": "",
+      "caption": "The Simple Auth sign-in form.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/auth/signin?callbackUrl=%2Fen",
+      "screenshot": "step_000_sign_in.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": []
+    },
+    {
+      "step": 1,
+      "id": "submit_login",
+      "screen_label": "Signing in",
+      "milestone": "Sign in",
+      "manual_section": "How to navigate to Service Center UI",
+      "feature_id": "",
+      "caption": "",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "login",
+          "label": "Sign in with Simple Auth",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "id": "search_panel_empty",
+      "screen_label": "Search panel",
+      "milestone": "Search flights",
+      "manual_section": "Search Panel",
+      "feature_id": "F1.1",
+      "caption": "The Create Order search panel as it appears on sign-in.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_002_search_panel_empty.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": []
+    },
+    {
+      "step": 3,
+      "id": "trip_type",
+      "screen_label": "Trip type",
+      "milestone": "Search flights",
+      "manual_section": "Trip Type",
+      "feature_id": "F1.1",
+      "caption": "",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Round Trip",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "id": "travel_details",
+      "screen_label": "Search panel — travel details entered",
+      "milestone": "Search flights",
+      "manual_section": "Enter Travel Details",
+      "feature_id": "F1.1",
+      "caption": "Origin, destination and travel dates entered.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_004_travel_details.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "fill",
+          "label": "Departure",
+          "ok": true,
+          "error": "",
+          "value": "HEL"
+        },
+        {
+          "action": "wait",
+          "label": "",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "label": "Arrival",
+          "ok": true,
+          "error": "",
+          "value": "LHR"
+        },
+        {
+          "action": "wait",
+          "label": "",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "label": "Departure day",
+          "ok": true,
+          "error": "",
+          "value": "17"
+        },
+        {
+          "action": "fill",
+          "label": "Departure month",
+          "ok": true,
+          "error": "",
+          "value": "SEP"
+        },
+        {
+          "action": "fill",
+          "label": "Departure year",
+          "ok": true,
+          "error": "",
+          "value": "2026"
+        },
+        {
+          "action": "fill",
+          "label": "Return day",
+          "ok": true,
+          "error": "",
+          "value": "24"
+        },
+        {
+          "action": "fill",
+          "label": "Return month",
+          "ok": true,
+          "error": "",
+          "value": "SEP"
+        },
+        {
+          "action": "fill",
+          "label": "Return year",
+          "ok": true,
+          "error": "",
+          "value": "2026"
+        },
+        {
+          "action": "press",
+          "label": "close the calendar",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "id": "offers",
+      "screen_label": "Flight results",
+      "milestone": "Review offers",
+      "manual_section": "Review Offers",
+      "feature_id": "F1.2",
+      "caption": "Flight offers returned for the search criteria.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_005_offers.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Search",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "id": "fare_card",
+      "screen_label": "Fare families",
+      "milestone": "Select offer",
+      "manual_section": "Fare Card Details and Selection",
+      "feature_id": "F1.3",
+      "caption": "Fare families available for the selected flight.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_006_fare_card.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "the price of the first offer",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "id": "terms_conditions",
+      "screen_label": "Terms and conditions",
+      "milestone": "Select offer",
+      "manual_section": "Terms & Conditions/Fare Rules",
+      "feature_id": "F1.25",
+      "caption": "Fare rules for the selected fare family.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_007_terms_conditions.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Terms & Conditions",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "id": "fare_services",
+      "screen_label": "Fare services",
+      "milestone": "Select offer",
+      "manual_section": "Fare Card Details and Selection",
+      "feature_id": "F1.3",
+      "caption": "Services included in each fare family.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_008_fare_services.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Services",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "id": "select_outbound",
+      "screen_label": "Outbound fare selected",
+      "milestone": "Select offer",
+      "manual_section": "Cart Creation and Management",
+      "feature_id": "F1.3",
+      "caption": "The outbound fare added to the cart.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_009_select_outbound.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Continue on the chosen fare",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "id": "select_return",
+      "screen_label": "Return fare",
+      "milestone": "Select offer",
+      "manual_section": "Round trip review screen",
+      "feature_id": "F1.2",
+      "caption": "The return fare selected for the round trip.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_010_select_return.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "the return flight price",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "wait",
+          "label": "",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "label": "Continue on the chosen return fare",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "id": "passenger_details",
+      "screen_label": "Passenger details",
+      "milestone": "Passenger details",
+      "manual_section": "Passenger Details",
+      "feature_id": "F1.10",
+      "caption": "The passenger and contact details form.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_011_passenger_details.png",
+      "verified": true,
+      "note": "",
+      "duplicate_of": "",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Passenger details",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "id": "seats_services",
+      "screen_label": "Seats and services",
+      "milestone": "Seats and services",
+      "manual_section": "Services Selection (Optional)",
+      "feature_id": "",
+      "caption": "Seat map and optional services.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_012_seats_services.png",
+      "verified": false,
+      "note": "screen identical to 'passenger_details' — the step did not change anything",
+      "duplicate_of": "passenger_details",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Seats and Services",
+          "ok": true,
+          "error": ""
+        }
+      ],
+      "visible_testids": [
+        "sidebar-collapse-button",
+        "search-info",
+        "new-search-button",
+        "modify-search-button",
+        "cart_clear_all",
+        "cart_bound1_header",
+        "cart_bound2_header",
+        "cart_totalamount",
+        "cart_overall_totalprice",
+        "cart_overall_pricebreakdown",
+        "cart_proceedtopayment [disabled]"
+      ]
+    },
+    {
+      "step": 13,
+      "id": "order_confirmation",
+      "screen_label": "Order confirmation",
+      "milestone": "Order confirmation",
+      "manual_section": "Order Confirmation",
+      "feature_id": "F1.8",
+      "caption": "The order summary before payment.",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "screenshot": "step_013_order_confirmation.png",
+      "verified": false,
+      "note": "screen identical to 'passenger_details' — the step did not change anything",
+      "duplicate_of": "passenger_details",
+      "actions": [
+        {
+          "action": "click",
+          "label": "Order Confirmation",
+          "ok": true,
+          "error": ""
+        }
+      ],
+      "visible_testids": [
+        "sidebar-collapse-button",
+        "search-info",
+        "new-search-button",
+        "modify-search-button",
+        "cart_clear_all",
+        "cart_bound1_header",
+        "cart_bound2_header",
+        "cart_totalamount",
+        "cart_overall_totalprice",
+        "cart_overall_pricebreakdown",
+        "cart_proceedtopayment [disabled]"
+      ]
+    }
+  ],
+  "params": {
+    "origin": "HEL",
+    "destination": "LHR",
+    "depart_day": "17",
+    "depart_month": "SEP",
+    "depart_year": "2026",
+    "return_day": "24",
+    "return_month": "SEP",
+    "return_year": "2026",
+    "passengers": "1",
+    "login_name": "QA Tester",
+    "login_email": "qa.tester@example.com",
+    "login_office": "TEST01"
+  },
+  "run_id": "final",
+  "app_url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "captured_at": "2026-08-18T16:03:30.957782"
+}

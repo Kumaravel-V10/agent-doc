@@ -1,0 +1,31 @@
+{
+  "run_id": "25c828ca-ee08-4e10-964b-bf6c965beb0d",
+  "app_url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "persona": "Service Desk Agent",
+  "test_data": {
+    "origin": "HEL",
+    "destination": "LHR",
+    "depart_day": "17",
+    "depart_month": "SEP",
+    "depart_year": "2026",
+    "return_day": "24",
+    "return_month": "SEP",
+    "return_year": "2026",
+    "passengers": "1",
+    "trip_type": "Round Trip"
+  },
+  "planned_steps": [
+    "Front Matter",
+    "How to read this document",
+    "Purpose",
+    "Terminology",
+    "What\u2019s new",
+    "New developments",
+    "New developments",
+    "Create Order",
+    "Where to get more info",
+    "User Guides"
+  ],
+  "started_at": "2026-08-18T15:02:54.813322",
+  "steps": []
+}

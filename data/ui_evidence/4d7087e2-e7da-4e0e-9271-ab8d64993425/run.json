@@ -1,0 +1,444 @@
+{
+  "run_id": "4d7087e2-e7da-4e0e-9271-ab8d64993425",
+  "app_url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+  "persona": "Service Desk Agent",
+  "test_data": {
+    "origin": "HEL",
+    "destination": "LHR",
+    "depart_day": "17",
+    "depart_month": "SEP",
+    "depart_year": "2026",
+    "return_day": "24",
+    "return_month": "SEP",
+    "return_year": "2026",
+    "passengers": "1",
+    "trip_type": "Round Trip"
+  },
+  "planned_steps": [
+    "Front Matter",
+    "Introduction",
+    "Scope of Nevio Service Center UI",
+    "User Roles and Access Rights",
+    "Getting Started",
+    "How to navigate to Service Center UI",
+    "Create Order",
+    "Steps to create order",
+    "Locate \u201cCreate Order\u201d",
+    "Search Panel",
+    "Review Offers",
+    "Select Offer",
+    "Passenger Details",
+    "Services Selection (Optional)",
+    "Order Confirmation",
+    "Payment",
+    "Order servicing",
+    "Important Notes",
+    "End-to-End Booking Flow (Visual Diagram)",
+    "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 Use Case 1: Family Booking (Adult + Child + Infant)",
+    "Appendix A",
+    "System Guidelines and Additional Notes",
+    "Common Validation Rules and System Messages",
+    "Passenger and Booking Rules",
+    "Service and Seat Selection Rules"
+  ],
+  "started_at": "2026-08-18T15:09:16.914027",
+  "status": "completed",
+  "error": "",
+  "finished_at": "2026-08-18T15:26:52.038738",
+  "reached_count": 2,
+  "total_steps": 10,
+  "steps": [
+    {
+      "index": 5,
+      "title": "How to navigate to Service Center UI",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_005_How_to_navigate_to_Service_Center_UI.png",
+      "actions": []
+    },
+    {
+      "index": 8,
+      "title": "Locate \u201cCreate Order\u201d",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_008_Locate_Create_Order.png",
+      "actions": []
+    },
+    {
+      "index": 9,
+      "title": "Search Panel",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "done",
+      "reached": true,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_009_Search_Panel.png",
+      "actions": [
+        {
+          "action": "fill",
+          "ref": "ref_25",
+          "value": "17",
+          "reasoning": "Begin filling the Round Trip dates with the specified departure day while airports load.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_81",
+          "value": "",
+          "reasoning": "Select the outbound date Sep 17, 2026 as required for the Round Trip search.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_88",
+          "value": "",
+          "reasoning": "Select the return date (24 Sep 2026) to complete the round-trip dates.",
+          "ok": false,
+          "error": "ref_88 no longer exists on the page (it may have re-rendered)"
+        },
+        {
+          "action": "fill",
+          "ref": "ref_28",
+          "value": "24",
+          "reasoning": "Update the return date day to 24 Sep 2026 to match the required itinerary.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_22",
+          "value": "HEL",
+          "reasoning": "Set the Departure field to HEL as required for the test search",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_23",
+          "value": "LHR",
+          "reasoning": "Set the Arrival field to LHR as required for the Round Trip search.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_41",
+          "value": "",
+          "reasoning": "All required search fields are filled for a round trip; proceed by clicking Search to retrieve flight offers.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Review Offers",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "done",
+      "reached": true,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_010_Review_Offers.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_40",
+          "value": "",
+          "reasoning": "Trigger the search to retrieve flight offers and proceed to the review screen.",
+          "ok": false,
+          "error": "ref_40 no longer exists on the page (it may have re-rendered)"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Select Offer",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_011_Select_Offer.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_23",
+          "value": "",
+          "reasoning": "Click the Price tab to bring up the fare card selection view for the chosen flight.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_29",
+          "value": "",
+          "reasoning": "Close the Price filter dropdown and focus the outbound bound so we can click a flight\u2019s price to open fare cards.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_31",
+          "value": "",
+          "reasoning": "Open sort options to refine the list before clicking a specific fare price to display the fare cards for selection.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_23",
+          "value": "",
+          "reasoning": "Open the fare selection by clicking the Price tab to access fare cards for an offer.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_27",
+          "value": "",
+          "reasoning": "Open Fare Family options to bring up fare cards for selecting an offer.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "title": "Passenger Details",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "max_actions_exhausted",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_012_Passenger_Details.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_8",
+          "value": "",
+          "reasoning": "Open the Recommendation Panel to select a priced itinerary so we can proceed to Passenger Details.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_33",
+          "value": "",
+          "reasoning": "Select the Economy Superlight fare for the outbound flight to enable proceeding toward passenger details.",
+          "ok": false,
+          "error": "ref_33 no longer exists on the page (it may have re-rendered)"
+        },
+        {
+          "action": "click",
+          "ref": "ref_30",
+          "value": "",
+          "reasoning": "Select the inbound leg list so we can choose a return flight and enable Passenger details.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_8",
+          "value": "",
+          "reasoning": "Open the Recommendation Panel to select a complete itinerary so Passenger details becomes enabled.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_31",
+          "value": "",
+          "reasoning": "Open the sort menu to refresh the results and expose selectable fare options for the return flight.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_31",
+          "value": "",
+          "reasoning": "Close the open Sort menu so we can select a return flight option and enable Passenger details.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_30",
+          "value": "",
+          "reasoning": "Select the return bound so we can choose a specific inbound flight and proceed to passenger details.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_8",
+          "value": "",
+          "reasoning": "Open the Recommendation Panel to select an itinerary and proceed toward Passenger Details.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "title": "Services Selection (Optional)",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "max_actions_exhausted",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_013_Services_Selection_Optional.png",
+      "actions": [
+        {
+          "action": "fill",
+          "ref": "ref_22",
+          "value": "HEL",
+          "reasoning": "Start filling the search form with the required origin to proceed toward Services selection.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_23",
+          "value": "LHR",
+          "reasoning": "Enter the required arrival airport per the given test values.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_25",
+          "value": "17",
+          "reasoning": "Enter the departure day to complete the required dates for the search.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_26",
+          "value": "SEP",
+          "reasoning": "Complete the departure date by entering the month (SEP) to enable the Search button later.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "fill",
+          "ref": "ref_27",
+          "value": "2026",
+          "reasoning": "Complete the outbound date by entering the year to match 17 Sep 2026",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_56",
+          "value": "",
+          "reasoning": "Select the return date 24 Sep 2026 from the calendar to complete the required dates and enable Search.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_41",
+          "value": "",
+          "reasoning": "Submit the filled search to proceed to flight offers and continue toward services selection.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_40",
+          "value": "",
+          "reasoning": "Trigger the search to load flight results so we can proceed through passenger details to the Services selection screen.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "title": "Order Confirmation",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "max_actions_exhausted",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_014_Order_Confirmation.png",
+      "actions": [
+        {
+          "action": "click",
+          "ref": "ref_40",
+          "value": "",
+          "reasoning": "Trigger the flight search so we can proceed toward booking and reach Order Confirmation.",
+          "ok": false,
+          "error": "ref_40 no longer exists on the page (it may have re-rendered)"
+        },
+        {
+          "action": "click",
+          "ref": "ref_8",
+          "value": "",
+          "reasoning": "Open the Recommendation Panel to select an offer and proceed since flight rows aren\u2019t directly selectable here.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_8",
+          "value": "",
+          "reasoning": "Close the Recommendation panel to reveal/select fare options in the flight list to proceed with booking.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_24",
+          "value": "",
+          "reasoning": "Sort by departure time to prepare to select the first outbound flight and progress the workflow.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_29",
+          "value": "",
+          "reasoning": "Focus the outbound HEL \u2192 LHR bound to select a specific flight and proceed in the booking flow.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "click",
+          "ref": "ref_23",
+          "value": "",
+          "reasoning": "Open price options so I can choose a fare on an outbound flight and enable the next steps.",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "action": "press",
+          "ref": "",
+          "value": "Tab",
+          "reasoning": "Move focus into the flight results so I can select an offer and enable the next steps.",
+          "ok": false,
+          "error": "action 'press' requires a ref, none given"
+        },
+        {
+          "action": "click",
+          "ref": "ref_23",
+          "value": "",
+          "reasoning": "Close the Price filter dropdown so the fare cells are accessible to select an outbound flight.",
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "title": "Payment",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_015_Payment.png",
+      "actions": []
+    },
+    {
+      "index": 16,
+      "title": "Order servicing",
+      "url": "https://app-aai-uat-wapp-neu-01.azurewebsites.net/en",
+      "outcome": "give_up",
+      "reached": false,
+      "screenshot_path": "C:\\Users\\Agentassist\\Downloads\\agent-doc\\data\\ui_evidence\\4d7087e2-e7da-4e0e-9271-ab8d64993425\\step_016_Order_servicing.png",
+      "actions": []
+    }
+  ]
+}

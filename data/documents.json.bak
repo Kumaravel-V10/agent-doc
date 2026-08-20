@@ -1,0 +1,88 @@
+{
+  "757873c9-7a1a-4d1e-a322-851120bafcc8": {
+    "id": "757873c9-7a1a-4d1e-a322-851120bafcc8",
+    "filename": "SCUI_Manual_v2.0 (6).docx",
+    "upload_date": "2026-08-18T09:49:16.352047",
+    "status": "failed: Error code: 401 - {'error': {'code': '401', 'message': 'Access denied due to invalid subscription key or wrong API endpoint. Make sure to provide a valid key for an active subscription and use a correct regional API endpoint for your resource.'}}",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T09:49:16.352113"
+  },
+  "81269628-d27f-4e7d-a3d4-08bfa4507271": {
+    "id": "81269628-d27f-4e7d-a3d4-08bfa4507271",
+    "filename": "SCUI_Release_Notes_v1.0 (1).docx",
+    "upload_date": "2026-08-18T09:49:19.977462",
+    "status": "failed: Error code: 401 - {'error': {'code': '401', 'message': 'Access denied due to invalid subscription key or wrong API endpoint. Make sure to provide a valid key for an active subscription and use a correct regional API endpoint for your resource.'}}",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T09:49:19.977497"
+  },
+  "fc4cf513-c726-4a47-9cc9-4a7bd3019625": {
+    "id": "fc4cf513-c726-4a47-9cc9-4a7bd3019625",
+    "filename": "SCUI_Manual_v2.0 (6).docx",
+    "upload_date": "2026-08-18T10:09:57.367055",
+    "status": "failed: Error code: 401 - {'error': {'code': '401', 'message': 'Access denied due to invalid subscription key or wrong API endpoint. Make sure to provide a valid key for an active subscription and use a correct regional API endpoint for your resource.'}}",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:09:57.367087"
+  },
+  "f8215e03-7c53-4eaa-adb6-aa46b531e1db": {
+    "id": "f8215e03-7c53-4eaa-adb6-aa46b531e1db",
+    "filename": "SCUI_Release_Notes_v1.0 (1).docx",
+    "upload_date": "2026-08-18T10:10:00.222029",
+    "status": "failed: Error code: 401 - {'error': {'code': '401', 'message': 'Access denied due to invalid subscription key or wrong API endpoint. Make sure to provide a valid key for an active subscription and use a correct regional API endpoint for your resource.'}}",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:10:00.222057"
+  },
+  "a33ae95e-2cc0-4a14-b59f-6ace452dc7be": {
+    "id": "a33ae95e-2cc0-4a14-b59f-6ace452dc7be",
+    "filename": "SCUI_Manual_v2.0 (6).docx",
+    "upload_date": "2026-08-18T10:11:11.354689",
+    "status": "failed: could not broadcast input array from shape (3072,) into shape (384,)",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:11:11.354720"
+  },
+  "bdb02038-82b8-41af-a440-e1d551334c74": {
+    "id": "bdb02038-82b8-41af-a440-e1d551334c74",
+    "filename": "SCUI_Release_Notes_v1.0 (1).docx",
+    "upload_date": "2026-08-18T10:11:16.841568",
+    "status": "failed: could not broadcast input array from shape (3072,) into shape (384,)",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:11:16.841645"
+  },
+  "f6387c0b-5de3-4bfc-b5fe-3746d3e08b02": {
+    "id": "f6387c0b-5de3-4bfc-b5fe-3746d3e08b02",
+    "filename": "SCUI_Manual_v2.0 (6).docx",
+    "upload_date": "2026-08-18T10:12:57.866650",
+    "status": "processed",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:12:57.866683",
+    "chunk_count": 97,
+    "word_count": 6647,
+    "page_count": 1
+  },
+  "24391db4-b90f-4f55-9b1d-249bda5e4ee9": {
+    "id": "24391db4-b90f-4f55-9b1d-249bda5e4ee9",
+    "filename": "SCUI_Release_Notes_v1.0 (1).docx",
+    "upload_date": "2026-08-18T10:13:04.504722",
+    "status": "processed",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:13:04.504768",
+    "chunk_count": 50,
+    "word_count": 3263,
+    "page_count": 1
+  },
+  "00ef2feb-633c-429d-b083-bd487f53f27e": {
+    "id": "00ef2feb-633c-429d-b083-bd487f53f27e",
+    "filename": "SCUI_Manual_v2.0 (6).docx",
+    "upload_date": "2026-08-18T10:56:56.770858",
+    "status": "failed: Missing credentials. Please pass one of `api_key`, `azure_ad_token`, `azure_ad_token_provider`, or the `AZURE_OPENAI_API_KEY` or `AZURE_OPENAI_AD_TOKEN` environment variables.",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:56:56.770905"
+  },
+  "c40e2409-7f23-4e96-8cda-585b44806927": {
+    "id": "c40e2409-7f23-4e96-8cda-585b44806927",
+    "filename": "SCUI_Release_Notes_v1.0 (1).docx",
+    "upload_date": "2026-08-18T10:56:57.180101",
+    "status": "failed: Missing credentials. Please pass one of `api_key`, `azure_ad_token`, `azure_ad_token_provider`, or the `AZURE_OPENAI_API_KEY` or `AZURE_OPENAI_AD_TOKEN` environment variables.",
+    "source": "bulk_import",
+    "created_at": "2026-08-18T10:56:57.180141"
+  }
+}

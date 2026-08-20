@@ -15,22 +15,30 @@ import base64
 from datetime import datetime
 from typing import List, Dict, Any, AsyncGenerator, Optional
 
+from . import model_router
+
 
 class Generator:
     """
-    LLM generation engine using OpenAI GPT-4o.
+    LLM generation engine.
     Handles both conversational RAG and document generation.
+
+    Every completion goes through model_router.complete(), which adapts the
+    call to the target model family — see server/engine/model_router.py.
     """
 
     def __init__(self):
         self._client = None
         self._navigation_client = None
-        self.model = os.getenv("OPENAI_MODEL", "gpt-4o")
+        self._writer_client = None
+        self.model = model_router.general_model()
         # Browser navigation is the hardest reasoning job in this app (read a
         # screenshot + accessibility tree, pick the one right element), so it
         # can be pointed at a stronger model than everything else. Unset =>
         # same model/client as the rest, i.e. no behavior change.
-        self.navigation_model = os.getenv("NAVIGATION_MODEL", self.model)
+        self.navigation_model = model_router.navigation_model()
+        # Long-form prose. Unset => same as the general model.
+        self.writer_model = model_router.writer_model()
 
     def _make_client(self):
         """Azure if configured, else direct OpenAI."""
@@ -69,6 +77,20 @@ class Generator:
             use_direct = bool(os.getenv("NAVIGATION_MODEL")) and bool(direct_key)
             self._navigation_client = openai.AsyncOpenAI(api_key=direct_key) if use_direct else self.client
         return self._navigation_client
+
+    @property
+    def writer_client(self):
+        """Client used for long-form prose calls.
+
+        Same escape hatch as `navigation_client`: if WRITER_MODEL names a model
+        the Azure deployment doesn't serve, those calls go straight to OpenAI
+        while retrieval and everything else stay on Azure.
+        """
+        if self._writer_client is None:
+            direct_key = os.getenv("OPENAI_API_KEY")
+            use_direct = bool(os.getenv("WRITER_MODEL")) and bool(direct_key)
+            self._writer_client = openai.AsyncOpenAI(api_key=direct_key) if use_direct else self.client
+        return self._writer_client
 
     def _build_context_prompt(self, context_chunks: List[Dict[str, Any]]) -> str:
         """Build a formatted context section from retrieved chunks."""
@@ -136,11 +158,12 @@ class Generator:
 
         messages.append({"role": "user", "content": query})
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.3,
-            max_completion_tokens=2000,
+            max_tokens=2000,
         )
 
         response_text = response.choices[0].message.content
@@ -263,11 +286,12 @@ class Generator:
             {"role": "user", "content": f"Generate the {style} document about: {topic}"},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.7,
-            max_completion_tokens=16384,
+            max_tokens=16384,
         )
 
         return response.choices[0].message.content
@@ -480,11 +504,12 @@ Respond with STRICT JSON only, matching this exact shape:
             {"role": "user", "content": f"Plan the manual outline for: {topic}"},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.3,
-            max_completion_tokens=2000,
+            max_tokens=2000,
             response_format={"type": "json_object"},
         )
 
@@ -524,11 +549,12 @@ FORMATTING RULES:
             {"role": "user", "content": f"Write section {number}: {title}"},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.7,
-            max_completion_tokens=3000,
+            max_tokens=3000,
         )
 
         return {"content": response.choices[0].message.content, "chunks": chunks}
@@ -628,11 +654,12 @@ Respond with STRICT JSON only, matching this exact shape:
             {"role": "user", "content": f"Plan the release notes outline for: {topic}"},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.3,
-            max_completion_tokens=2000,
+            max_tokens=2000,
             response_format={"type": "json_object"},
         )
 
@@ -673,11 +700,12 @@ FORMATTING RULES:
             {"role": "user", "content": f"Write item {number}: {title}"},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.7,
-            max_completion_tokens=1500,
+            max_tokens=1500,
         )
 
         return {"content": response.choices[0].message.content, "chunks": chunks}
@@ -854,11 +882,12 @@ SECTIONS:
         ]
 
         try:
-            response = await self.client.chat.completions.create(
-                model=self.model,
+            response = await model_router.complete(
+                self.client,
+                self.model,
                 messages=messages,
                 temperature=0.2,
-                max_completion_tokens=1000,
+                max_tokens=1000,
                 response_format={"type": "json_object"},
             )
             result = json.loads(response.choices[0].message.content)
@@ -922,14 +951,15 @@ SECTIONS:
 {chr(10).join(listing)}"""
 
         try:
-            response = await self.client.chat.completions.create(
-                model=self.model,
+            response = await model_router.complete(
+                self.client,
+                self.model,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": "Which sections are real application screens?"},
                 ],
                 temperature=0.1,
-                max_completion_tokens=800,
+                max_tokens=800,
                 response_format={"type": "json_object"},
             )
             result = json.loads(response.choices[0].message.content)
@@ -1019,11 +1049,12 @@ UI EVIDENCE -- SOURCE SECTION (heading level {section['level']}: "{section['head
             {"role": "user", "content": f"Adapt this section for a {persona_label}."},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.5,
-            max_completion_tokens=3000,
+            max_tokens=3000,
             response_format={"type": "json_object"},
         )
 
@@ -1139,11 +1170,12 @@ Rules:
         ]
 
         try:
-            response = await self.navigation_client.chat.completions.create(
-                model=self.navigation_model,
+            response = await model_router.complete(
+                self.navigation_client,
+                self.navigation_model,
                 messages=messages,
                 temperature=0.2,
-                max_completion_tokens=400,
+                max_tokens=400,
                 response_format={"type": "json_object"},
             )
             decision = json.loads(response.choices[0].message.content)
@@ -1222,11 +1254,12 @@ Include exactly one "image" block (index 0, referring to the attached screenshot
             ]},
         ]
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.5,
-            max_completion_tokens=1500,
+            max_tokens=1500,
             response_format={"type": "json_object"},
         )
 
@@ -1298,14 +1331,15 @@ Respond with STRICT JSON only:
   "milestones": [{{"name": "short checkpoint name", "success_signal": "what is visibly true when this is done"}}]
 }}"""
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
+        response = await model_router.complete(
+            self.client,
+            self.model,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": f"Brief the agent for: {use_case}"},
             ],
             temperature=0.3,
-            max_completion_tokens=1500,
+            max_tokens=1500,
             response_format={"type": "json_object"},
         )
 
@@ -1457,11 +1491,12 @@ Rules:
         ]
 
         try:
-            response = await self.navigation_client.chat.completions.create(
-                model=self.navigation_model,
+            response = await model_router.complete(
+                self.navigation_client,
+                self.navigation_model,
                 messages=messages,
                 temperature=0.2,
-                max_completion_tokens=500,
+                max_tokens=500,
                 response_format={"type": "json_object"},
             )
             decision = json.loads(response.choices[0].message.content)
@@ -1552,11 +1587,12 @@ Rules:
         ]
 
         try:
-            response = await self.navigation_client.chat.completions.create(
-                model=self.navigation_model,
+            response = await model_router.complete(
+                self.navigation_client,
+                self.navigation_model,
                 messages=messages,
                 temperature=0.1,
-                max_completion_tokens=400,
+                max_tokens=400,
                 response_format={"type": "json_object"},
             )
             verdict = json.loads(response.choices[0].message.content)
@@ -1611,11 +1647,12 @@ Rules:
 
         messages.append({"role": "user", "content": query})
 
-        stream = await self.client.chat.completions.create(
-            model=self.model,
+        stream = await model_router.complete(
+            self.client,
+            self.model,
             messages=messages,
             temperature=0.3,
-            max_completion_tokens=2000,
+            max_tokens=2000,
             stream=True,
         )
 

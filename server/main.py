@@ -55,7 +55,10 @@ from .engine.image_extractor import extract_images_from_docx
 from .engine.docx_walker import walk_docx_sections
 from .engine.docx_builder import build_docx_from_sections
 from .engine.context_builder import retrieve_business_context
-from .engine import agent_loop, browser_agent, mission_brief, workflow_runner
+from .engine import (
+    agent_loop, backlog_parser, browser_agent, browser_runtime,
+    mission_brief, workflow_runner,
+)
 from .engine.ui_evidence import UIEvidenceStore
 from playwright.async_api import async_playwright
 
@@ -81,25 +84,13 @@ app.add_middleware(
 
 # ── Initialize Engine Components ──────────────────────────────────────────────
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-UPLOAD_DIR = os.path.join(DATA_DIR, "uploads")
-DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
-PUBLIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
-
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(PUBLIC_DIR, exist_ok=True)
-os.makedirs(DATA_DIR, exist_ok=True)
-
-vector_store = VectorStore()
-bm25_search = BM25Search()
-retriever = Retriever(vector_store, bm25_search)
-generator = Generator()
-orchestrator = AgentOrchestrator(retriever, generator)
-doc_store = DocumentStore(os.path.join(DATA_DIR, "documents.json"))
-conv_store = ConversationStore(os.path.join(DATA_DIR, "conversations.json"))
-chunker = Chunker(
-    chunk_size=int(os.getenv("CHUNK_SIZE", "512")),
-    overlap=int(os.getenv("CHUNK_OVERLAP", "50")),
+# The engine singletons live in server/deps.py so the API and the upload worker
+# share one Qdrant lock holder and one BM25 index — see that module for what
+# went wrong when each built its own.
+from .deps import (
+    DATA_DIR, UPLOAD_DIR, DOCS_DIR, PUBLIC_DIR,
+    vector_store, bm25_search, retriever, generator, orchestrator,
+    doc_store, conv_store, chunker,
 )
 
 
@@ -109,17 +100,11 @@ chunker = Chunker(
 async def startup_event():
     """Load persisted vector index on startup."""
     print(f"[OK] Loaded vector store: {vector_store.count()} vectors")
-
-    try:
-        chunks = [p["payload"] for p in vector_store.scroll_all()]
-        if chunks:
-            bm25_search.add_documents(chunks)
-            print(f"[OK] Rehydrated BM25 index with {len(chunks)} chunks.")
-    except Exception as e:
-        print(f"[WARNING] Could not rehydrate BM25 index: {e}")
+    print(f"[OK] Browser runtime: {browser_runtime.describe()}")
 
     # BM25 has no on-disk persistence of its own -- rehydrate it from the chunks
-    # already indexed in Qdrant so hybrid search still has its keyword half after a restart.
+    # already indexed in Qdrant so hybrid search still has its keyword half after
+    # a restart. Exactly once: this ran twice, double-weighting every term.
     try:
         chunks = [p["payload"] for p in vector_store.scroll_all()]
         if chunks:
@@ -241,6 +226,77 @@ async def delete_document(doc_id: str):
     if not success:
         raise HTTPException(status_code=404, detail="Document not found")
     return {"status": "success", "message": "Document deleted"}
+
+
+# ── Feature register ──────────────────────────────────────────────────────────
+#
+# The consolidated user-story workbook is the scope authority for a release
+# note: it says which features shipped in Drop 1, which are deferred, and which
+# are internal-only. The UI renders this as the feature checklist, so the
+# release-note scope comes from the customer's own backlog rather than from a
+# model's guess about what was delivered.
+
+_feature_register_cache: Dict[str, Any] = {}
+
+
+def _load_feature_register() -> Dict[str, Any]:
+    """Parse the backlog workbook from docs/, memoised on file mtime."""
+    candidates = [
+        os.path.join(DOCS_DIR, f)
+        for f in (os.listdir(DOCS_DIR) if os.path.isdir(DOCS_DIR) else [])
+        if f.lower().endswith((".xlsx", ".xlsm")) and not f.startswith("~$")
+    ]
+    if not candidates:
+        raise HTTPException(
+            status_code=404,
+            detail="No feature workbook found in docs/ — the release-note scope comes from it.",
+        )
+    path = max(candidates, key=os.path.getmtime)
+    stamp = os.path.getmtime(path)
+
+    if _feature_register_cache.get("path") == path and _feature_register_cache.get("stamp") == stamp:
+        return _feature_register_cache["register"]
+
+    register = backlog_parser.parse_backlog(path)
+    _feature_register_cache.update({"path": path, "stamp": stamp, "register": register})
+    return register
+
+
+@app.get("/api/features")
+async def list_features(in_scope_only: bool = False):
+    """The feature register behind release-note scoping."""
+    try:
+        register = _load_feature_register()
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Could not read the feature workbook: {e}")
+
+    features = register["features"]
+    if in_scope_only:
+        features = [f for f in features if f["in_scope"]]
+
+    return {
+        "features": features,
+        "config_items": [item["name"] for item in register["config_items"]],
+        "airlines": register["airlines"],
+        "source_file": register["source_file"],
+        "story_count": len(register["stories"]),
+    }
+
+
+@app.get("/api/features/{feature_id}")
+async def get_feature(feature_id: str, include_backlog: bool = False):
+    """One feature with the stories and acceptance criteria backing it."""
+    register = _load_feature_register()
+    feature = backlog_parser.find_feature(register, feature_id)
+    if not feature:
+        raise HTTPException(status_code=404, detail=f"Feature {feature_id} is not in the register")
+    return {
+        "feature": feature,
+        "stories": backlog_parser.stories_for_feature(register, feature_id, include_backlog),
+        "acceptance_criteria": backlog_parser.acceptance_criteria_for_feature(register, feature_id),
+    }
 
 
 # ── Search Endpoint ───────────────────────────────────────────────────────────
@@ -669,37 +725,49 @@ async def _generate_from_live_app(
     test_data = crawl.test_data.dict() if crawl.test_data else {}
     evidence.start_run(crawl.app_url, persona, test_data, [s.get("heading", "") for s in kept_sections])
 
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=headless)
-        page = await browser.new_page()
-        try:
-            await page.goto(crawl.app_url, wait_until="domcontentloaded", timeout=30000)
-            await browser_agent.settle(page)
-            login_result = await browser_agent.login(
-                page, crawl.login_name, crawl.login_email, crawl.login_office
-            )
-            if not login_result["ok"]:
-                await emit({"type": "log", "message": f"Login problem: {login_result['error']}"})
-            else:
-                await emit({"type": "log", "message": "Signed in. Walking the workflow…"})
+    # The browser half runs through browser_runtime so it lands on a loop that
+    # can spawn a subprocess — under `uvicorn --reload` on Windows this one
+    # cannot. `walk_on_event` is whatever that runtime hands back: the original
+    # callback when running inline, a thread-bridged one when offloaded.
+    async def _walk_live(on_event=None):
+        async def walk_emit(event):
+            if on_event:
+                await on_event(event)
 
-            walk_results = await workflow_runner.run_workflow(
-                page=page,
-                app_url=crawl.app_url,
-                sections=kept_sections,
-                generator=generator,
-                persona=persona,
-                test_data=test_data,
-                evidence_store=evidence,
-                on_event=on_event,
-                is_ui_section=is_ui_section,
-            )
-            evidence.finish_run("completed")
-        except Exception as e:
-            evidence.finish_run("failed", str(e))
-            raise
-        finally:
-            await browser.close()
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=headless)
+            page = await browser.new_page()
+            try:
+                await page.goto(crawl.app_url, wait_until="domcontentloaded", timeout=30000)
+                await browser_agent.settle(page)
+                login_result = await browser_agent.login(
+                    page, crawl.login_name, crawl.login_email, crawl.login_office
+                )
+                if not login_result["ok"]:
+                    await walk_emit({"type": "log", "message": f"Login problem: {login_result['error']}"})
+                else:
+                    await walk_emit({"type": "log", "message": "Signed in. Walking the workflow…"})
+
+                results = await workflow_runner.run_workflow(
+                    page=page,
+                    app_url=crawl.app_url,
+                    sections=kept_sections,
+                    generator=generator,
+                    persona=persona,
+                    test_data=test_data,
+                    evidence_store=evidence,
+                    on_event=on_event,
+                    is_ui_section=is_ui_section,
+                )
+                evidence.finish_run("completed")
+                return results
+            except Exception as e:
+                evidence.finish_run("failed", str(e))
+                raise
+            finally:
+                await browser.close()
+
+    walk_results = await browser_runtime.run_browser_task(_walk_live, on_event=on_event)
 
     reached = sum(1 for r in walk_results if r["reached"])
     print(f"[live-crawl] captured {reached}/{total} steps live")
@@ -988,50 +1056,60 @@ async def _run_agent_job(run_id: str, req: AgentRunRequest):
         test_data = req.crawl.test_data.dict() if req.crawl.test_data else {}
         evidence.start_agent_run(req.crawl.app_url, req.persona, req.use_case, brief, test_data)
 
-        async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=req.headless)
-            page = await browser.new_page()
-            try:
-                await page.goto(req.crawl.app_url, wait_until="domcontentloaded", timeout=30000)
-                await browser_agent.settle(page)
+        # Runs through browser_runtime so Playwright gets a subprocess-capable
+        # event loop even under `uvicorn --reload` on Windows.
+        async def _drive_agent(on_event=None):
+            async def agent_emit(event):
+                if on_event:
+                    await on_event(event)
 
-                # A known sign-in form is cheaper and more reliable done
-                # directly than discovered by a vision model. If it fails the
-                # agent still sees the login screen and can work it out --
-                # that is the fallback, not an error.
-                if req.crawl.login_name:
-                    login_result = await browser_agent.login(
-                        page, req.crawl.login_name, req.crawl.login_email, req.crawl.login_office
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(headless=req.headless)
+                page = await browser.new_page()
+                try:
+                    await page.goto(req.crawl.app_url, wait_until="domcontentloaded", timeout=30000)
+                    await browser_agent.settle(page)
+
+                    # A known sign-in form is cheaper and more reliable done
+                    # directly than discovered by a vision model. If it fails the
+                    # agent still sees the login screen and can work it out --
+                    # that is the fallback, not an error.
+                    if req.crawl.login_name:
+                        login_result = await browser_agent.login(
+                            page, req.crawl.login_name, req.crawl.login_email, req.crawl.login_office
+                        )
+                        if not login_result["ok"]:
+                            await agent_emit({
+                                "type": "log",
+                                "message": f"Automatic sign-in didn't apply ({login_result['error']}) — "
+                                           f"the agent will handle it.",
+                            })
+
+                    outcome = await agent_loop.run_agent_workflow(
+                        page=page,
+                        app_url=req.crawl.app_url,
+                        use_case=req.use_case,
+                        brief=brief,
+                        brief_text=brief_text,
+                        generator=generator,
+                        evidence_store=evidence,
+                        persona=req.persona,
+                        test_data=test_data,
+                        on_event=agent_emit,
+                        max_steps=req.max_steps,
+                        allow_destructive=req.allow_destructive,
                     )
-                    if not login_result["ok"]:
-                        await emit({
-                            "type": "log",
-                            "message": f"Automatic sign-in didn't apply ({login_result['error']}) — "
-                                       f"the agent will handle it.",
-                        })
+                    evidence.finish_agent_run(
+                        outcome["outcome"], outcome["reason"], outcome["milestones"], outcome["step_count"]
+                    )
+                    return outcome
+                except Exception:
+                    evidence.finish_agent_run("error", "run raised", [])
+                    raise
+                finally:
+                    await browser.close()
 
-                result = await agent_loop.run_agent_workflow(
-                    page=page,
-                    app_url=req.crawl.app_url,
-                    use_case=req.use_case,
-                    brief=brief,
-                    brief_text=brief_text,
-                    generator=generator,
-                    evidence_store=evidence,
-                    persona=req.persona,
-                    test_data=test_data,
-                    on_event=emit,
-                    max_steps=req.max_steps,
-                    allow_destructive=req.allow_destructive,
-                )
-                evidence.finish_agent_run(
-                    result["outcome"], result["reason"], result["milestones"], result["step_count"]
-                )
-            except Exception:
-                evidence.finish_agent_run("error", "run raised", [])
-                raise
-            finally:
-                await browser.close()
+        result = await browser_runtime.run_browser_task(_drive_agent, on_event=emit)
 
         job["workflow"] = {
             "run_id": run_id,

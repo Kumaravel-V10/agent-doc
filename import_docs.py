@@ -35,7 +35,7 @@ def main():
 
     # Recursively find all documents, skipping hidden/VCS directories (e.g. .git
     # from a checked-out submodule) and file types DocumentParser can't handle.
-    SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
+    SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".xlsx", ".xlsm", ".txt", ".md"}
 
     def get_all_files(directory):
         file_paths = []
