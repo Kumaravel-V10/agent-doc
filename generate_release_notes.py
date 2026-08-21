@@ -33,6 +33,7 @@ from docx.oxml import parse_xml
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE_DOCX = os.path.join(BASE_DIR, "docs", "SCUI_Release_Notes_v1.0 (1).docx")
 EXCEL_PATH = os.path.join(BASE_DIR, "docs", "Drop1-Final Consolidated US 5.xlsx")
+PTR_EXCEL_PATH = os.path.join(BASE_DIR, "docs", "PTR list.xlsx")
 IMAGES_DIR = os.path.join(BASE_DIR, "data", "doc_images", "SCUI_Release_Notes_v1.0 (1).docx")
 OUTPUT_PATH = os.path.join(BASE_DIR, "docs", "SCUI_Release_Notes_v2.0.docx")
 
@@ -155,6 +156,58 @@ def read_overview(excel_path: str) -> List[Dict[str, str]]:
 
     wb.close()
     return features
+
+
+def read_ptr_list(ptr_excel_path: str) -> Dict[str, List[Dict[str, str]]]:
+    """Read PTR list and categorize into 4 sections.
+
+    Returns a dict with keys:
+        - 'additional_changes': PTRs where "New changes" == "Yes" (title only)
+        - 'active_ptrs': PTRs with Status in (Dev In-progress, Fixed-Ready To retest, New, Pending-Amadeus)
+        - 'moved_to_next_release': PTRs with Status == "Moved to BA2"
+        - 'backlog': PTRs with Status == "Backlog"
+    """
+    wb = openpyxl.load_workbook(ptr_excel_path)
+    ws = wb["Sheet1"]
+
+    result = {
+        "additional_changes": [],
+        "active_ptrs": [],
+        "moved_to_next_release": [],
+        "backlog": [],
+    }
+
+    active_statuses = {"Dev In-progress", "Fixed-Ready To retest", "New", "Pending-Amadeus"}
+
+    for r in range(2, ws.max_row + 1):
+        ptr_num = str(ws.cell(r, 1).value or "").strip()
+        title = str(ws.cell(r, 2).value or "").strip()
+        status = str(ws.cell(r, 3).value or "").strip()
+        new_changes = str(ws.cell(r, 4).value or "").strip()
+
+        if not ptr_num or ptr_num == "None":
+            continue
+
+        entry = {"ptr": ptr_num, "title": title, "status": status}
+
+        # Additional Changes: "New changes" column == "Yes"
+        if new_changes.lower() == "yes":
+            result["additional_changes"].append(entry)
+
+        # Active PTRs
+        if status in active_statuses:
+            result["active_ptrs"].append(entry)
+
+        # Moved to Next Release
+        if status == "Moved to BA2":
+            result["moved_to_next_release"].append(entry)
+
+        # Backlog
+        if status == "Backlog":
+            result["backlog"].append(entry)
+
+    wb.close()
+    return result
 
 
 # ─────────────────────────────────────────────────────────────
@@ -388,13 +441,20 @@ FEATURE_KEY_MAP = {
 def build_release_notes():
     """Main entry point — builds the complete release notes DOCX."""
 
-    print("[1/8] Reading user stories from Excel...")
+    print("[1/10] Reading user stories from Excel...")
     stories = read_user_stories(EXCEL_PATH)
     overview = read_overview(EXCEL_PATH)
-    print(f"       Found {sum(len(v) for v in stories.values())} user stories across {len(stories)} features")
-    print(f"       Found {len(overview)} features in overview")
+    print(f"        Found {sum(len(v) for v in stories.values())} user stories across {len(stories)} features")
+    print(f"        Found {len(overview)} features in overview")
 
-    print("[2/8] Creating document from template...")
+    print("[2/10] Reading PTR list from Excel...")
+    ptr_data = read_ptr_list(PTR_EXCEL_PATH)
+    print(f"        Additional Changes (New changes=Yes): {len(ptr_data['additional_changes'])}")
+    print(f"        Active PTRs: {len(ptr_data['active_ptrs'])}")
+    print(f"        Moved to Next Release: {len(ptr_data['moved_to_next_release'])}")
+    print(f"        Backlog: {len(ptr_data['backlog'])}")
+
+    print("[3/10] Creating document from template...")
     # Use the template to preserve styles, then clear content paragraphs/tables
     doc = Document(TEMPLATE_DOCX)
 
@@ -406,23 +466,26 @@ def build_release_notes():
     for element in elements_to_remove:
         doc.element.body.remove(element)
 
-    print("[3/8] Building cover page...")
+    print("[4/10] Building cover page...")
     build_cover_page(doc)
 
-    print("[4/8] Building 'How to read this document' section...")
+    print("[5/10] Building 'How to read this document' section...")
     build_how_to_read(doc)
 
-    print("[5/8] Building 'What's new' summary section...")
+    print("[6/10] Building 'What's new' summary section...")
     build_whats_new_summary(doc)
 
-    print("[6/8] Building 'New developments' detailed sections...")
+    print("[7/10] Building 'New developments' detailed sections...")
     build_new_developments(doc, stories)
 
-    print("[7/8] Building 'Product fixes' and 'Where to get more info' sections...")
+    print("[8/10] Building PTR sections (Additional Changes, Active PTRs, Moved to Next Release, Backlog)...")
+    build_ptr_sections(doc, ptr_data)
+
+    print("[9/10] Building 'Product fixes' and 'Where to get more info' sections...")
     build_product_fixes(doc)
     build_where_to_get_info(doc)
 
-    print("[8/8] Saving document...")
+    print("[10/10] Saving document...")
     doc.save(OUTPUT_PATH)
     print(f"\n[DONE] Release Notes saved to: {OUTPUT_PATH}")
     print(f"       File size: {os.path.getsize(OUTPUT_PATH):,} bytes")
@@ -823,6 +886,236 @@ def find_matching_stories(feature: Dict, stories: Dict[str, List[Dict[str, str]]
             unique.append(s)
 
     return unique
+
+
+def _clean_ptr_title(raw_title: str) -> str:
+    """Strip the common PTR prefix noise to get a clean, readable title.
+    
+    Example input:  'Nevio:AY:PDT:AY:FRP:NSCUI:BPT: Multicity journey option...'
+    Example output: 'Multicity journey option...'
+    
+    Also handles 'PTR 38725664 :Nevio:AY:...' prefix pattern.
+    """
+    import re
+    # Remove leading 'PTR <number> :' if present
+    title = re.sub(r'^PTR\s*\d+\s*:\s*', '', raw_title)
+    # Remove the 'Nevio:AY:PDT:AY:FRP:NSCUI:BPT:' or 'AY:FRP:NSCUI:BPT:' prefix chain
+    title = re.sub(r'^(?:Nevio:)?(?:AY:)?(?:PDT:)?(?:AY:)?(?:FRP:)?(?:NSCUI:)?(?:BPT:)?\s*', '', title)
+    return title.strip()
+
+
+def build_ptr_sections(doc: Document, ptr_data: Dict[str, List[Dict[str, str]]]):
+    """Build the 4 PTR-based sections:
+    1. Additional Changes   (Source: PTR list | Filter: New changes = Yes | Format: title bullets)
+    2. Active PTRs          (Source: PTR list | Filter: Status in [Dev In-progress, Fixed-Ready To retest, New, Pending-Amadeus] | Format: PTR# + title table)
+    3. Moved to Next Release(Source: PTR list | Filter: Status = Moved to BA2 | Format: PTR# + title table)
+    4. Backlog              (Source: PTR list | Filter: Status = Backlog | Format: PTR# + title table)
+    """
+
+    # ────────────────────────────────────────────────────
+    # 1. Additional Changes
+    # ────────────────────────────────────────────────────
+    doc.add_page_break()
+    doc.add_heading("Additional Changes", level=1)
+
+    # Source/filter metadata
+    p = doc.add_paragraph()
+    run = p.add_run("Source: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("PTR List")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("  |  Filter: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("New changes = Yes")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+
+    doc.add_paragraph(
+        "The following items represent additional changes and enhancements "
+        "identified during testing and delivered as part of this release:"
+    )
+
+    additional = ptr_data.get("additional_changes", [])
+    if additional:
+        for item in additional:
+            clean_title = _clean_ptr_title(item["title"])
+            doc.add_paragraph(clean_title, style="List Bullet")
+    else:
+        doc.add_paragraph("No additional changes in this release.")
+
+    doc.add_paragraph()
+
+    # ────────────────────────────────────────────────────
+    # 2. Active PTRs
+    # ────────────────────────────────────────────────────
+    doc.add_page_break()
+    doc.add_heading("Active PTRs", level=1)
+
+    p = doc.add_paragraph()
+    run = p.add_run("Source: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("PTR List")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("  |  Filter: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("Status = Dev In-progress, Fixed - Ready to Retest, New, Pending-Amadeus")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+
+    doc.add_paragraph(
+        "The following PTRs are currently active and being addressed. "
+        "These items are in various stages of resolution including development, "
+        "testing, and vendor dependency:"
+    )
+
+    active = ptr_data.get("active_ptrs", [])
+    if active:
+        _build_ptr_table(doc, active, show_status=True)
+    else:
+        doc.add_paragraph("No active PTRs at this time.")
+
+    doc.add_paragraph()
+
+    # ────────────────────────────────────────────────────
+    # 3. Moved to Next Release
+    # ────────────────────────────────────────────────────
+    doc.add_page_break()
+    doc.add_heading("Moved to Next Release", level=1)
+
+    p = doc.add_paragraph()
+    run = p.add_run("Source: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("PTR List")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("  |  Filter: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("Status = Moved to Next Release")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+
+    doc.add_paragraph(
+        "The following PTRs have been evaluated and moved to the next release cycle. "
+        "These items will be addressed in the upcoming increment:"
+    )
+
+    moved = ptr_data.get("moved_to_next_release", [])
+    if moved:
+        _build_ptr_table(doc, moved, show_status=False)
+    else:
+        doc.add_paragraph("No items moved to next release.")
+
+    doc.add_paragraph()
+
+    # ────────────────────────────────────────────────────
+    # 4. Backlog
+    # ────────────────────────────────────────────────────
+    doc.add_page_break()
+    doc.add_heading("Backlog", level=1)
+
+    p = doc.add_paragraph()
+    run = p.add_run("Source: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("PTR List")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("  |  Filter: ")
+    run.bold = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    run = p.add_run("Status = Backlog")
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    run.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+
+    doc.add_paragraph(
+        "The following PTRs are in the backlog and will be prioritized "
+        "in future release planning:"
+    )
+
+    backlog = ptr_data.get("backlog", [])
+    if backlog:
+        _build_ptr_table(doc, backlog, show_status=False)
+    else:
+        doc.add_paragraph("No items in backlog.")
+
+    doc.add_paragraph()
+
+
+def _build_ptr_table(doc: Document, items: List[Dict[str, str]], show_status: bool = False):
+    """Build a formatted PTR table with PTR#, Title, and optionally Status columns."""
+
+    if show_status:
+        col_count = 3
+        headers = ["PTR #", "Title", "Status"]
+    else:
+        col_count = 2
+        headers = ["PTR #", "Title"]
+
+    table = doc.add_table(rows=1, cols=col_count)
+    try:
+        table.style = "Table Grid"
+    except KeyError:
+        pass
+
+    # Header row
+    for i, h in enumerate(headers):
+        set_cell_text(table.rows[0].cells[i], h, bold=True, font_size=9, color=WHITE)
+        set_cell_shading(table.rows[0].cells[i], TABLE_HEADER_BG)
+
+    # Data rows
+    for idx, item in enumerate(items):
+        row = table.add_row()
+        set_cell_text(row.cells[0], item["ptr"], font_size=9)
+        clean_title = _clean_ptr_title(item["title"])
+        set_cell_text(row.cells[1], clean_title, font_size=9)
+        if show_status:
+            set_cell_text(row.cells[2], item["status"], font_size=9)
+
+        if idx % 2 == 0:
+            for cell in row.cells:
+                set_cell_shading(cell, TABLE_ALT_BG)
+
+    # Set column widths
+    for row in table.rows:
+        if show_status:
+            row.cells[0].width = Inches(1.2)
+            row.cells[1].width = Inches(4.3)
+            row.cells[2].width = Inches(1.5)
+        else:
+            row.cells[0].width = Inches(1.2)
+            row.cells[1].width = Inches(5.8)
 
 
 def build_product_fixes(doc: Document):
